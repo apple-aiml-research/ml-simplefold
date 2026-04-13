@@ -4,18 +4,14 @@
 #
 
 import hydra
-import torch
-from omegaconf import OmegaConf
 import lightning.pytorch as pl
-from lightning.pytorch import (
-    LightningDataModule, 
-    LightningModule
-)
-
-from utils.utils import extras, create_folders, task_wrapper
+import torch
+from lightning.pytorch import LightningDataModule, LightningModule
+from omegaconf import OmegaConf
 from utils.instantiators import instantiate_callbacks
 from utils.logging_utils import log_hyperparameters
 from utils.pylogger import RankedLogger
+from utils.utils import create_folders, extras, task_wrapper
 
 torch.set_float32_matmul_precision("medium")
 log = RankedLogger(__name__, rank_zero_only=True)

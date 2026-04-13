@@ -3,33 +3,33 @@
 # Copyright (c) 2025 Apple Inc. Licensed under MIT License.
 #
 
-import os
 import json
+import os
 import pickle
 import random
-import numpy as np
-from pathlib import Path
 from dataclasses import asdict
+from pathlib import Path
 from typing import Optional
 
-from torch import Tensor
-from lightning import LightningDataModule
-from torch.utils.data import DataLoader
+import numpy as np
 import torch.multiprocessing
+from lightning import LightningDataModule
+from torch import Tensor
+from torch.utils.data import DataLoader
+
 torch.multiprocessing.set_sharing_strategy('file_system')
 
-from boltz_data_pipeline.tokenize.tokenizer import Tokenizer
 from boltz_data_pipeline.feature.featurizer import BoltzFeaturizer
 from boltz_data_pipeline.filter.dynamic.filter import DynamicFilter
+from boltz_data_pipeline.tokenize.tokenizer import Tokenizer
 from boltz_data_pipeline.types import Manifest, Record
 from utils.datamodule_utils import (
     Dataset,
     DatasetConfig,
-    load_input,
     collate,
     extract_sequence_from_tokens,
+    load_input,
 )
-
 
 """
 We assume the training data is stored in the following structure:

@@ -9,22 +9,19 @@
 # Started from code from https://github.com/lucidrains/alphafold3-pytorch, 
 # licensed under MIT License, Copyright (c) 2024 Phil Wang
 
-import numpy as np
+from dataclasses import replace
 from functools import partial
 from typing import Optional
-from einops import einsum
-from dataclasses import replace
 
+import numpy as np
 import torch
-from torch.nn import Linear
-import torch.nn.functional as F
-from torch.types import Device
-
 from boltz_data_pipeline import const
-from boltz_data_pipeline.types import Interface, Structure, ChainInfo
+from boltz_data_pipeline.types import ChainInfo, Interface, Structure
 from boltz_data_pipeline.write.mmcif import to_mmcif
 from boltz_data_pipeline.write.pdb import to_pdb
-
+from einops import einsum
+from torch.nn import Linear
+from torch.types import Device
 
 LinearNoBias = partial(Linear, bias=False)
 

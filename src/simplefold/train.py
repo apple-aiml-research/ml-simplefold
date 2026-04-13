@@ -3,17 +3,11 @@
 # Copyright (c) 2025 Apple Inc. Licensed under MIT License.
 #
 
-import torch
-import lightning.pytorch as pl
-from lightning.pytorch import LightningDataModule, LightningModule
 import hydra
+import lightning.pytorch as pl
+import torch
+from lightning.pytorch import LightningDataModule, LightningModule
 from omegaconf import OmegaConf
-
-from utils.utils import (
-    extras,
-    create_folders,
-    task_wrapper,
-)
 from utils.instantiators import (
     instantiate_callbacks,
     instantiate_loggers,
@@ -21,6 +15,11 @@ from utils.instantiators import (
 )
 from utils.logging_utils import log_hyperparameters
 from utils.pylogger import RankedLogger
+from utils.utils import (
+    create_folders,
+    extras,
+    task_wrapper,
+)
 
 log = RankedLogger(__name__, rank_zero_only=True)
 

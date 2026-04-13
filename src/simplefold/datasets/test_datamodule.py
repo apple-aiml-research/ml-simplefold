@@ -3,25 +3,22 @@
 # Copyright (c) 2025 Apple Inc. Licensed under MIT License.
 #
 
-import os
-import pickle
-import blobfile as bf
+from dataclasses import asdict
 from pathlib import Path
 from typing import Optional
-from dataclasses import asdict
 
-import torch.distributed as dist
+import torch.multiprocessing
 from lightning import LightningDataModule
 from torch.utils.data import DataLoader
-import torch.multiprocessing
+
 torch.multiprocessing.set_sharing_strategy('file_system')
 
-from boltz_data_pipeline.types import Manifest
-from boltz_data_pipeline.feature.featurizer import BoltzFeaturizer
-from boltz_data_pipeline.tokenize.boltz_protein import BoltzTokenizer
-from boltz_data_pipeline.filter.dynamic.filter import DynamicFilter
 from boltz_data_pipeline import const
-from utils.datamodule_utils import load_input, collate, restype_3to1
+from boltz_data_pipeline.feature.featurizer import BoltzFeaturizer
+from boltz_data_pipeline.filter.dynamic.filter import DynamicFilter
+from boltz_data_pipeline.tokenize.boltz_protein import BoltzTokenizer
+from boltz_data_pipeline.types import Manifest
+from utils.datamodule_utils import collate, load_input, restype_3to1
 
 
 class SimpleFoldPredictionDataset(torch.utils.data.Dataset):

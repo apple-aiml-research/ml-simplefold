@@ -7,16 +7,16 @@
 # licensed under MIT License, Copyright (c) Meta Platforms, Inc. and affiliates.
 
 from typing import Union
+
+import esm
 import mlx.core as mx
 import mlx.nn as nn
-
 from model.mlx.esm_modules import (
     ContactPredictionHead,
     ESM1bLayerNorm,
     RobertaLMHead,
     TransformerLayer,
 )
-import esm
 
 
 def masked_fill_mlx(x, mask, value):

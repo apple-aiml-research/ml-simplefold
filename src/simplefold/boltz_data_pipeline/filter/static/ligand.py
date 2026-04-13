@@ -7,10 +7,9 @@
 # licensed under MIT License, Copyright (c) 2024 Jeremy Wohlwend, Gabriele Corso, Saro Passaro. 
 
 import numpy as np
-
 from boltz_data_pipeline import const
-from boltz_data_pipeline.types import Structure
 from boltz_data_pipeline.filter.static.filter import StaticFilter
+from boltz_data_pipeline.types import Structure
 
 LIGAND_EXCLUSION = {
     "144",

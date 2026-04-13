@@ -3,14 +3,14 @@
 # Copyright (c) 2025 Apple Inc. Licensed under MIT License.
 #
 
-import torch
 import numpy as np
+import torch
+from utils.boltz_utils import center_random_augmentation as torch_center_random
 from utils.esm_utils import (
     af2_idx_to_esm_idx,
-    compute_language_model_representations,
     batch_encode_sequences,
+    compute_language_model_representations,
 )
-from utils.boltz_utils import center_random_augmentation as torch_center_random
 
 try:
     import mlx.core as mx

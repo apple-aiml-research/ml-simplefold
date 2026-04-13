@@ -10,7 +10,6 @@ from typing import Optional
 
 import mlx.core as mx
 import mlx.nn as nn
-
 from mlx.nn import LayerNorm as ESM1bLayerNorm
 from mlx.nn import gelu
 from model.mlx.esm_multihead_attention import MultiheadAttention  # noqa

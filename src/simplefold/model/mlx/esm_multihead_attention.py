@@ -6,8 +6,8 @@
 # Started from https://github.com/facebookresearch/esm/tree/main,
 # licensed under MIT License, Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import mlx.nn as nn
 import mlx.core as mx
+import mlx.nn as nn
 from model.mlx.esm_rotary_embedding import RotaryEmbedding
 
 

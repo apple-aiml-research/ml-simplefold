@@ -4,9 +4,9 @@
 #
 
 import torch
-from torch import nn
+from model.torch.layers import SwiGLUFeedForward, modulate
 from timm.models.vision_transformer import Mlp
-from model.torch.layers import modulate, SwiGLUFeedForward
+from torch import nn
 
 
 class DiTBlock(nn.Module):

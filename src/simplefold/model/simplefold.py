@@ -3,34 +3,26 @@
 # Copyright (c) 2025 Apple Inc. Licensed under MIT License.
 #
 
-import os
-import shutil
 import copy
-import numpy as np
+import os
 from pathlib import Path
-from einops import repeat
-
-import torch
-import torch.nn.functional as F
-from torch.optim.optimizer import Optimizer
-import torch.distributed as dist
-from torch.distributed.fsdp import FullyShardedDataParallel
-from torch.optim.swa_utils import AveragedModel
-from torch.nn.utils import clip_grad_norm_
 
 import lightning
 import lightning.pytorch as pl
+import numpy as np
+import torch
+import torch.distributed as dist
+import torch.nn.functional as F
+from boltz_data_pipeline.types import Record, Structure
+from einops import repeat
 from fairscale.nn.data_parallel import FullyShardedDataParallel as FSDP
 from fairscale.nn.wrap import enable_wrap, wrap
-
+from torch.distributed.fsdp import FullyShardedDataParallel
+from torch.nn.utils import clip_grad_norm_
+from torch.optim.optimizer import Optimizer
+from torch.optim.swa_utils import AveragedModel
+from utils.boltz_utils import center_random_augmentation, process_structure, save_structure, weighted_rigid_align
 from utils.esm_utils import _af2_to_esm, esm_registry
-from boltz_data_pipeline.types import Record, Structure
-from utils.boltz_utils import (
-    weighted_rigid_align, 
-    center_random_augmentation,
-    process_structure, 
-    save_structure
-)
 
 
 def logit_normal_sample(n=1, m=0.0, s=1.0):

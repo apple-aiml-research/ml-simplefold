@@ -10,11 +10,10 @@ from dataclasses import replace
 from typing import Optional
 
 import numpy as np
-from scipy.spatial.distance import cdist
-
 from boltz_data_pipeline import const
 from boltz_data_pipeline.crop.cropper import Cropper
 from boltz_data_pipeline.types import Tokenized
+from scipy.spatial.distance import cdist
 
 
 def pick_random_token(

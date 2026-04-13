@@ -6,14 +6,10 @@
 # Started from https://github.com/jwohlwend/boltz, 
 # licensed under MIT License, Copyright (c) 2024 Jeremy Wohlwend, Gabriele Corso, Saro Passaro. 
 
-import math
 from typing import Optional
 
 import numpy as np
 import torch
-from torch import Tensor, from_numpy
-from torch.nn.functional import one_hot
-
 from boltz_data_pipeline import const
 from boltz_data_pipeline.feature.pad import pad_dim
 from boltz_data_pipeline.feature.symmetry import (
@@ -22,6 +18,8 @@ from boltz_data_pipeline.feature.symmetry import (
     get_ligand_symmetries,
 )
 from boltz_data_pipeline.types import Tokenized
+from torch import Tensor, from_numpy
+from torch.nn.functional import one_hot
 from utils.boltz_utils import center_random_augmentation
 
 

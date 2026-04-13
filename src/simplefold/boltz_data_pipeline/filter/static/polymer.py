@@ -9,11 +9,10 @@
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.spatial.distance import cdist
-
 from boltz_data_pipeline import const
 from boltz_data_pipeline.filter.static.filter import StaticFilter
 from boltz_data_pipeline.types import Structure
+from scipy.spatial.distance import cdist
 
 
 class MinimumLengthFilter(StaticFilter):

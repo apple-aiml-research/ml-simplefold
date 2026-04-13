@@ -4,10 +4,10 @@
 #
 
 import math
-from einops.array_api import rearrange
-from operator import __add__
+
 import mlx.core as mx
 import mlx.nn as nn
+from einops.array_api import rearrange
 
 
 def modulate(x, shift, scale):

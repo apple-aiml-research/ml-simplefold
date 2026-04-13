@@ -6,18 +6,18 @@
 # Started from https://github.com/jwohlwend/boltz, 
 # licensed under MIT License, Copyright (c) 2024 Jeremy Wohlwend, Gabriele Corso, Saro Passaro. 
 
-import os
-import json
-import pickle
 import argparse
-from tqdm import tqdm
-import numpy as np
+import json
+import os
+import pickle
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import Optional
-from dataclasses import asdict, replace, dataclass
 
+import numpy as np
 from boltz_data_pipeline.tokenize.boltz_protein import BoltzTokenizer
 from boltz_data_pipeline.types import Connection, Input, Manifest, Record, Structure
+from tqdm import tqdm
 
 
 @dataclass

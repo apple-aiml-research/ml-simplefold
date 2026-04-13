@@ -22,13 +22,11 @@
 
 import collections
 import functools
-import os
-from typing import Mapping, List, Tuple
 from importlib import resources
+from typing import List, Mapping, Tuple
 
 import numpy as np
 import tree
-
 
 # Distance from one CA to next CA [trans configuration: omega = 180].
 ca_ca = 3.80209737096

@@ -9,10 +9,9 @@
 from pathlib import Path
 
 import yaml
-from rdkit.Chem.rdchem import Mol
-
 from boltz_data_pipeline.parse.schema import parse_boltz_schema
 from boltz_data_pipeline.types import Target
+from rdkit.Chem.rdchem import Mol
 
 
 def parse_yaml(path: Path, ccd: dict[str, Mol]) -> Target:

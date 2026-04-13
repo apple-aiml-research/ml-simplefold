@@ -6,17 +6,13 @@
 # Started from https://github.com/jwohlwend/boltz, 
 # licensed under MIT License, Copyright (c) 2024 Jeremy Wohlwend, Gabriele Corso, Saro Passaro. 
 
-from dataclasses import asdict, replace
 import json
+from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Literal
 
 import numpy as np
-from pytorch_lightning import LightningModule, Trainer
-from pytorch_lightning.callbacks import BasePredictionWriter
 import torch
-from torch import Tensor
-
 from boltz_data_pipeline.types import (
     Interface,
     Record,
@@ -24,6 +20,9 @@ from boltz_data_pipeline.types import (
 )
 from boltz_data_pipeline.write.mmcif import to_mmcif
 from boltz_data_pipeline.write.pdb import to_pdb
+from pytorch_lightning import LightningModule, Trainer
+from pytorch_lightning.callbacks import BasePredictionWriter
+from torch import Tensor
 
 
 class BoltzWriter(BasePredictionWriter):

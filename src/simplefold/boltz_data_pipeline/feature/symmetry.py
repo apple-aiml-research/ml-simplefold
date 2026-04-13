@@ -13,11 +13,9 @@ from pathlib import Path
 
 import numpy as np
 import torch
-
 from boltz_data_pipeline import const
 from boltz_data_pipeline.feature.pad import pad_dim
-from utils.boltz_utils import lddt_dist
-from utils.boltz_utils import weighted_minimum_rmsd_single
+from utils.boltz_utils import lddt_dist, weighted_minimum_rmsd_single
 
 
 def convert_atom_name(name: str) -> tuple[int, int, int, int]:
@@ -559,7 +557,7 @@ def get_ligand_symmetries(cropped, symmetries):
     # for each molecule, get the symmetries
     molecule_symmetries = []
     for mol_name, start_mol, mol_id, mol_atom_names in index_mols:
-        if not mol_name in symmetries:
+        if mol_name not in symmetries:
             continue
         else:
             swaps = []

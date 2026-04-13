@@ -4,34 +4,31 @@
 #
 
 import os
-import torch
-import hydra
-import omegaconf
-import argparse
-import numpy as np
 from copy import deepcopy
-from pathlib import Path
-from itertools import starmap
-import lightning.pytorch as pl
 from importlib import resources
+from itertools import starmap
+from pathlib import Path
 
-from model.flow import LinearPath
-from model.torch.sampler import EMSampler
-
-from processor.protein_processor import ProteinDataProcessor
-from utils.datamodule_utils import process_one_inference_structure
-from utils.esm_utils import _af2_to_esm, esm_registry
-from utils.boltz_utils import process_structure, save_structure
-from utils.fasta_utils import process_fastas, download_fasta_utilities, check_fasta_inputs
+import hydra
+import lightning.pytorch as pl
+import omegaconf
+import torch
 from boltz_data_pipeline.feature.featurizer import BoltzFeaturizer
 from boltz_data_pipeline.tokenize.boltz_protein import BoltzTokenizer
+from model.flow import LinearPath
+from model.torch.sampler import EMSampler
+from processor.protein_processor import ProteinDataProcessor
+from utils.boltz_utils import process_structure, save_structure
+from utils.datamodule_utils import process_one_inference_structure
+from utils.esm_utils import _af2_to_esm, esm_registry
+from utils.fasta_utils import check_fasta_inputs, download_fasta_utilities, process_fastas
 
 try: 
     import mlx.core as mx
-    from mlx.utils import tree_unflatten, tree_flatten
-    from model.mlx.sampler import EMSampler as EMSamplerMLX
+    from mlx.utils import tree_unflatten
     from model.mlx.esm_network import ESM2 as ESM2MLX
-    from utils.mlx_utils import map_torch_to_mlx, map_plddt_torch_to_mlx
+    from model.mlx.sampler import EMSampler as EMSamplerMLX
+    from utils.mlx_utils import map_plddt_torch_to_mlx, map_torch_to_mlx
     MLX_AVAILABLE = True
 except:
     MLX_AVAILABLE = False

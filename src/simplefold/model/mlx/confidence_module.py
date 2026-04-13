@@ -3,8 +3,8 @@
 # Copyright (c) 2025 Apple Inc. Licensed under MIT License.
 #
 
-import mlx.nn as nn
 import mlx.core as mx
+import mlx.nn as nn
 
 
 def compute_aggregated_metric(logits, end=1.0):
