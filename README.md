@@ -53,8 +53,22 @@ simplefold \
     --plddt \                           # output pLDDT
     --fasta_path [FASTA_PATH] \         # path to the target fasta directory or file
     --output_dir [OUTPUT_DIR] \         # path to the output directory
-    --backend [mlx, torch]              # choose from MLX and PyTorch for inference backend 
+    --backend [mlx, torch] \            # choose from MLX and PyTorch for inference backend
+    --teacache 0.0                      # optional TeaCache threshold (0 disables; see below)
 ```
+
+### TeaCache acceleration
+
+SimpleFold supports optional **TeaCache** acceleration, a training-free technique that caches and reuses velocity predictions across timesteps where the model output is changing slowly, trading a small amount of quality for a large speedup in the diffusion sampling loop. The implementation is adapted from [TeaCache](https://github.com/ali-vilab/TeaCache) (*"Timestep Embedding Tells: It's Time to Cache for Video Diffusion Model"*) and works with both the PyTorch and MLX backends.
+
+Enable it by passing a positive threshold via `--teacache`:
+
+- `--teacache 0.1` — conservative (higher quality, smaller speedup)
+- `--teacache 0.15` — balanced default
+- `--teacache 0.2` — aggressive (more speed, larger quality loss)
+- `--teacache 0.0` — disabled (use the standard Euler–Maruyama sampler)
+
+Lower thresholds force the sampler to recompute more often; higher thresholds allow more cache hits. A short warm-up period at the start of sampling always runs at full precision before caching kicks in.
 
 ## Evaluation
 

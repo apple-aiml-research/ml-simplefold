@@ -17,6 +17,8 @@ from importlib import resources
 
 from model.flow import LinearPath
 from model.torch.sampler import EMSampler
+from model.torch.teacache import TeaCacheSampler as TeaCacheSamplerTorch
+from model.torch.teacache import TeaCacheConfig as TeaCacheConfigTorch
 
 from processor.protein_processor import ProteinDataProcessor
 from utils.datamodule_utils import process_one_inference_structure
@@ -31,6 +33,7 @@ try:
     from mlx.utils import tree_unflatten, tree_flatten
     from model.mlx.sampler import EMSampler as EMSamplerMLX
     from model.mlx.esm_network import ESM2 as ESM2MLX
+    from model.mlx.teacache import TeaCacheSampler, TeaCacheConfig
     from utils.mlx_utils import map_torch_to_mlx, map_plddt_torch_to_mlx
     MLX_AVAILABLE = True
 except:
@@ -216,18 +219,44 @@ def initialize_others(args, device):
     # define flow process and sampler
     flow = LinearPath()
 
-    if args.backend == "torch":
-        sampler_cls = EMSampler
-    elif args.backend == "mlx":
-        sampler_cls = EMSamplerMLX
+    teacache_threshold = getattr(args, 'teacache', 0.0)
 
-    sampler = sampler_cls(
-        num_timesteps=args.num_steps,
-        t_start=1e-4,
-        tau=args.tau,
-        log_timesteps=True,
-        w_cutoff=0.99,
-    )
+    if args.backend == "torch":
+        if teacache_threshold > 0:
+            config = TeaCacheConfigTorch(threshold=teacache_threshold)
+            sampler = TeaCacheSamplerTorch(
+                num_timesteps=args.num_steps,
+                t_start=1e-4,
+                tau=args.tau,
+                config=config,
+            )
+            print(f"TeaCache enabled (threshold={teacache_threshold})")
+        else:
+            sampler = EMSampler(
+                num_timesteps=args.num_steps,
+                t_start=1e-4,
+                tau=args.tau,
+                log_timesteps=True,
+                w_cutoff=0.99,
+            )
+    elif args.backend == "mlx":
+        if teacache_threshold > 0:
+            config = TeaCacheConfig(threshold=teacache_threshold)
+            sampler = TeaCacheSampler(
+                num_timesteps=args.num_steps,
+                t_start=1e-4,
+                tau=args.tau,
+                config=config,
+            )
+            print(f"TeaCache enabled (threshold={teacache_threshold})")
+        else:
+            sampler = EMSamplerMLX(
+                num_timesteps=args.num_steps,
+                t_start=1e-4,
+                tau=args.tau,
+                log_timesteps=True,
+                w_cutoff=0.99,
+            )
     return tokenizer, featurizer, processor, flow, sampler
 
 
