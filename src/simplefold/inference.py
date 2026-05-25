@@ -22,6 +22,7 @@ from processor.protein_processor import ProteinDataProcessor
 from utils.datamodule_utils import process_one_inference_structure
 from utils.esm_utils import _af2_to_esm, esm_registry
 from utils.boltz_utils import process_structure, save_structure
+from utils.checkpoint_utils import load_torch_checkpoint
 from utils.fasta_utils import process_fastas, download_fasta_utilities, check_fasta_inputs
 from boltz_data_pipeline.feature.featurizer import BoltzFeaturizer
 from boltz_data_pipeline.tokenize.boltz_protein import BoltzTokenizer
@@ -82,14 +83,9 @@ def initialize_folding_model(args):
     ckpt_dir = Path(args.ckpt_dir)
     ckpt_path = os.path.join(ckpt_dir, f"{simplefold_model}.ckpt")
 
-    # create folding model
-    ckpt_path = os.path.join(ckpt_dir, f"{simplefold_model}.ckpt")
-    if not os.path.exists(ckpt_path):
-        os.makedirs(ckpt_dir, exist_ok=True)
-        os.system(f"curl -L {ckpt_url_dict[simplefold_model]} -o {ckpt_path}")
     cfg_path = get_config_path(f"configs/model/architecture/foldingdit_{simplefold_model[11:]}.yaml")
 
-    checkpoint = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    checkpoint = load_torch_checkpoint(ckpt_path, ckpt_url_dict[simplefold_model])
 
     # load model checkpoint
     if args.backend == 'torch':
@@ -122,12 +118,9 @@ def initialize_plddt_module(args, device):
 
     # load pLDDT module if specified
     plddt_ckpt_path = os.path.join(args.ckpt_dir, "plddt.ckpt")
-    if not os.path.exists(plddt_ckpt_path):
-        os.makedirs(args.ckpt_dir, exist_ok=True)
-        os.system(f"curl -L {plddt_ckpt_url} -o {plddt_ckpt_path}")
 
     plddt_module_path = get_config_path("configs/model/architecture/plddt_module.yaml")
-    plddt_checkpoint = torch.load(plddt_ckpt_path, map_location="cpu", weights_only=False)
+    plddt_checkpoint = load_torch_checkpoint(plddt_ckpt_path, plddt_ckpt_url)
 
     if args.backend == "torch":
         plddt_config = omegaconf.OmegaConf.load(plddt_module_path)
@@ -150,12 +143,12 @@ def initialize_plddt_module(args, device):
     print(f"pLDDT output module loaded with {args.backend} backend.")
 
     plddt_latent_ckpt_path = os.path.join(args.ckpt_dir, "simplefold_1.6B.ckpt")
-    if not os.path.exists(plddt_latent_ckpt_path):
-        os.makedirs(args.ckpt_dir, exist_ok=True)
-        os.system(f"curl -L {ckpt_url_dict['simplefold_1.6B']} -o {plddt_latent_ckpt_path}")
 
     plddt_latent_config_path = get_config_path("configs/model/architecture/foldingdit_1.6B.yaml")
-    plddt_latent_checkpoint = torch.load(plddt_latent_ckpt_path, map_location="cpu", weights_only=False)
+    plddt_latent_checkpoint = load_torch_checkpoint(
+        plddt_latent_ckpt_path,
+        ckpt_url_dict["simplefold_1.6B"],
+    )
 
     if args.backend == "torch":
         plddt_latent_config = omegaconf.OmegaConf.load(plddt_latent_config_path)
