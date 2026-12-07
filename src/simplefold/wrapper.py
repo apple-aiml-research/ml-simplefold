@@ -12,6 +12,8 @@ from itertools import starmap
 
 from model.flow import LinearPath
 from model.torch.sampler import EMSampler
+from model.torch.teacache import TeaCacheSampler as TeaCacheSamplerTorch
+from model.torch.teacache import TeaCacheConfig as TeaCacheConfigTorch
 
 from processor.protein_processor import ProteinDataProcessor
 from utils.datamodule_utils import process_one_inference_structure
@@ -26,6 +28,7 @@ try:
     from mlx.utils import tree_unflatten, tree_flatten
     from model.mlx.sampler import EMSampler as EMSamplerMLX
     from model.mlx.esm_network import ESM2 as ESM2MLX
+    from model.mlx.teacache import TeaCacheSampler, TeaCacheConfig
     from utils.mlx_utils import map_torch_to_mlx, map_plddt_torch_to_mlx
     MLX_AVAILABLE = True
 except:
@@ -206,12 +209,18 @@ class InferenceWrapper:
         tau,
         device,
         backend,
+        teacache=0.0,
     ):
+        """
+        Args:
+            teacache: TeaCache threshold (0.0 disables). Typical: 0.1 (quality) to 0.2 (speed).
+        """
         self.num_steps = num_steps
         self.nsample_per_protein = nsample_per_protein
         self.tau = tau
         self.device = device
         self.backend = backend
+        self.teacache = teacache
 
         if self.backend == "mlx" and not MLX_AVAILABLE:
             self.backend = "torch"
@@ -278,17 +287,41 @@ class InferenceWrapper:
         self.flow = LinearPath()
 
         if self.backend == "torch":
-            sampler_cls = EMSampler
+            if self.teacache > 0:
+                config = TeaCacheConfigTorch(threshold=self.teacache)
+                self.sampler = TeaCacheSamplerTorch(
+                    num_timesteps=self.num_steps,
+                    t_start=1e-4,
+                    tau=self.tau,
+                    config=config,
+                )
+                print(f"TeaCache enabled (threshold={self.teacache})")
+            else:
+                self.sampler = EMSampler(
+                    num_timesteps=self.num_steps,
+                    t_start=1e-4,
+                    tau=self.tau,
+                    log_timesteps=True,
+                    w_cutoff=0.99,
+                )
         elif self.backend == "mlx":
-            sampler_cls = EMSamplerMLX
-
-        self.sampler = sampler_cls(
-            num_timesteps=self.num_steps,
-            t_start=1e-4,
-            tau=self.tau,
-            log_timesteps=True,
-            w_cutoff=0.99,
-        )
+            if self.teacache > 0:
+                config = TeaCacheConfig(threshold=self.teacache)
+                self.sampler = TeaCacheSampler(
+                    num_timesteps=self.num_steps,
+                    t_start=1e-4,
+                    tau=self.tau,
+                    config=config,
+                )
+                print(f"TeaCache enabled (threshold={self.teacache})")
+            else:
+                self.sampler = EMSamplerMLX(
+                    num_timesteps=self.num_steps,
+                    t_start=1e-4,
+                    tau=self.tau,
+                    log_timesteps=True,
+                    w_cutoff=0.99,
+                )
 
     def process_input(self, aa_seq):
         # process fasta files to input format
