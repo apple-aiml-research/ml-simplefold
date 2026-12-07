@@ -64,11 +64,12 @@ def parse_fasta(path: Path, ccd: Mapping[str, Mol]) -> Target:  # noqa: C901
         records = list(SeqIO.parse(f, "fasta"))
 
     sequences = []
-    for seq_record in records:
+    for i, seq_record in enumerate(records):
         seq = str(seq_record.seq)
+        chain_id = chr(ord("A") + i) if i < 26 else f"A{i}"
         molecule = {
             "protein": {
-                "id": "A", # Set a default chain ID
+                "id": chain_id,
                 "sequence": seq,
                 "modifications": [],
                 "msa": None,
