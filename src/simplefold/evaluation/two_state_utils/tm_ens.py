@@ -3,8 +3,9 @@
 # Copyright (c) 2025 Apple Inc. Licensed under MIT License.
 #
 
-import subprocess
 import logging
+import subprocess
+
 import numpy as np
 
 

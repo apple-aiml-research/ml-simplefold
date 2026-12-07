@@ -4,8 +4,8 @@
 #
 
 import mlx.core as mx
-from tqdm import tqdm
 from einops.array_api import repeat
+from tqdm import tqdm
 from utils.mlx_utils import center_random_augmentation
 
 

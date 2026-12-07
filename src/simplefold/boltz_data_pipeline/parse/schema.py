@@ -12,10 +12,6 @@ from typing import Optional
 
 import click
 import numpy as np
-from rdkit import rdBase, Chem
-from rdkit.Chem import AllChem
-from rdkit.Chem.rdchem import Conformer, Mol
-
 from boltz_data_pipeline import const
 from boltz_data_pipeline.types import (
     Atom,
@@ -23,14 +19,17 @@ from boltz_data_pipeline.types import (
     Chain,
     ChainInfo,
     Connection,
-    Interface,
     InferenceOptions,
+    Interface,
     Record,
     Residue,
     Structure,
     StructureInfo,
     Target,
 )
+from rdkit import Chem, rdBase
+from rdkit.Chem import AllChem
+from rdkit.Chem.rdchem import Conformer, Mol
 
 ####################################################################################################
 # DATACLASSES
@@ -795,7 +794,7 @@ def parse_boltz_schema(  # noqa: C901, PLR0915, PLR0912
     for constraint in constraints:
         if "bond" in constraint:
             if "atom1" not in constraint["bond"] or "atom2" not in constraint["bond"]:
-                msg = f"Bond constraint was not properly specified"
+                msg = "Bond constraint was not properly specified"
                 raise ValueError(msg)
 
             c1, r1, a1 = tuple(constraint["bond"]["atom1"])
@@ -805,7 +804,7 @@ def parse_boltz_schema(  # noqa: C901, PLR0915, PLR0912
             connections.append((c1, c2, r1, r2, a1, a2))
         elif "pocket" in constraint:
             if "binder" not in constraint["pocket"] or "contacts" not in constraint["pocket"]:
-                msg = f"Pocket constraint was not properly specified"
+                msg = "Pocket constraint was not properly specified"
                 raise ValueError(msg)
 
             binder = constraint["pocket"]["binder"]
@@ -813,7 +812,7 @@ def parse_boltz_schema(  # noqa: C901, PLR0915, PLR0912
 
             if len(pocket_binders) > 0:
                 if pocket_binders[-1] != chain_to_idx[binder]:
-                    msg = f"Only one pocket binders is supported!"
+                    msg = "Only one pocket binders is supported!"
                     raise ValueError(msg)
                 else:
                     pocket_residues[-1].extend([

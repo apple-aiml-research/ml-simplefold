@@ -10,10 +10,9 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from Bio import SeqIO
-from rdkit.Chem.rdchem import Mol
-
 from boltz_data_pipeline.parse.yaml import parse_boltz_schema
 from boltz_data_pipeline.types import Target
+from rdkit.Chem.rdchem import Mol
 
 
 def parse_fasta(path: Path, ccd: Mapping[str, Mol]) -> Target:  # noqa: C901

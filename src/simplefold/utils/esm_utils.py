@@ -6,11 +6,11 @@
 # Started from https://github.com/facebookresearch/esm/tree/main,
 # licensed under MIT License, Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import torch
 import typing as T
-import numpy as np
 from functools import partial
 
+import numpy as np
+import torch
 from utils import residue_constants
 
 try:

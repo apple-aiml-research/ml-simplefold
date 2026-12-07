@@ -4,11 +4,11 @@
 #
 
 import math
+
 import torch
+from model.torch.layers import ConditionEmbedder, FinalLayer
 from torch import nn
 from torch.nn import functional as F
-
-from model.torch.layers import FinalLayer, ConditionEmbedder
 from utils.esm_utils import esm_model_dict
 
 

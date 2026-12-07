@@ -3,12 +3,10 @@
 # Copyright (c) 2025 Apple Inc. Licensed under MIT License.
 #
 
+import math
+
 import mlx.core as mx
 import mlx.nn as nn
-import math
-from einops.array_api import rearrange
-import torch
-import numpy as np
 
 
 class AbsolutePositionEncoding(nn.Module):

@@ -3,19 +3,10 @@
 # Copyright (c) 2025 Apple Inc. Licensed under MIT License.
 #
 
-from typing import Dict, Optional
-import io
-import os
 
-from PIL import Image
-import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib import cm
+import numpy as np
 import seaborn as sns
-
-from scipy.stats import gaussian_kde
-from scipy import interpolate
-
 
 ##################################################
 FONTSIZE = 18

@@ -12,11 +12,6 @@ from typing import Optional
 
 import gemmi
 import numpy as np
-from rdkit import rdBase
-from rdkit.Chem import AllChem
-from rdkit.Chem.rdchem import Conformer, Mol
-from sklearn.neighbors import KDTree
-
 from boltz_data_pipeline import const
 from boltz_data_pipeline.types import (
     Atom,
@@ -28,6 +23,10 @@ from boltz_data_pipeline.types import (
     Structure,
     StructureInfo,
 )
+from rdkit import rdBase
+from rdkit.Chem import AllChem
+from rdkit.Chem.rdchem import Conformer, Mol
+from sklearn.neighbors import KDTree
 
 ####################################################################################################
 # DATACLASSES

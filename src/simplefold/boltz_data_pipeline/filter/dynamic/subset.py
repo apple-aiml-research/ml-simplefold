@@ -8,8 +8,8 @@
 
 from pathlib import Path
 
-from boltz_data_pipeline.types import Record
 from boltz_data_pipeline.filter.dynamic.filter import DynamicFilter
+from boltz_data_pipeline.types import Record
 
 
 class SubsetFilter(DynamicFilter):

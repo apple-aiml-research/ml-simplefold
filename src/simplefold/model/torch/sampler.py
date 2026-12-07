@@ -4,8 +4,8 @@
 #
 
 import torch
-from tqdm import tqdm
 from einops import repeat
+from tqdm import tqdm
 from utils.boltz_utils import center_random_augmentation
 
 

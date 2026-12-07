@@ -4,9 +4,10 @@
 #
 
 import math
-import mlx.nn as nn
+
 import mlx.core as mx
-from model.mlx.layers import FinalLayer, ConditionEmbedder
+import mlx.nn as nn
+from model.mlx.layers import ConditionEmbedder, FinalLayer
 from utils.esm_utils import esm_model_dict
 
 

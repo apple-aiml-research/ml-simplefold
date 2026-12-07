@@ -6,18 +6,21 @@
 # adapted from https://github.com/bjing2016/EigenFold/blob/master/ensemble_analysis.ipynb
 
 import argparse
+import io
+import os
+import warnings
 from pathlib import Path
-import torch, os, warnings, io
-from Bio.PDB import PDBIO, Chain, Residue, Polypeptide, Atom, PDBParser
-from Bio.PDB.PDBExceptions import PDBConstructionWarning
-from Bio.SeqUtils import seq1, seq3
 
-import pandas as pd
 import numpy as np
+import pandas as pd
+import torch
 import tqdm
 from Bio import pairwise2
+from Bio.PDB import PDBIO, Atom, Chain, PDBParser, Polypeptide, Residue
+from Bio.PDB.PDBExceptions import PDBConstructionWarning
+from Bio.SeqUtils import seq1, seq3
 from scipy.spatial.transform import Rotation as R
-from scipy.stats import pearsonr, spearmanr, kendalltau
+from scipy.stats import kendalltau, pearsonr, spearmanr
 
 ### in the save directory ###
 from simplefold.evaluation.two_state_utils.plot import scatterplot_apo
@@ -371,7 +374,7 @@ def routine(args=None):
     # name 
     working_dir = Path(args.sample_dir)
     targets_dir = Path(args.data_dir)
-    split_csv = targets_dir / f"metadata.csv"
+    split_csv = targets_dir / "metadata.csv"
     assert working_dir.is_dir(), f"Invalid directory {working_dir}"
 
     if args.batch_samples:

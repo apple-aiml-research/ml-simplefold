@@ -11,7 +11,6 @@ from pathlib import Path
 from typing import Optional, TextIO
 
 import numpy as np
-
 from boltz_data_pipeline import const
 from boltz_data_pipeline.types import MSA, MSADeletion, MSAResidue, MSASequence
 

@@ -18,21 +18,19 @@ from typing import Any, Optional
 
 import numpy as np
 import rdkit
-from redis import Redis
-from tqdm import tqdm
-from p_tqdm import p_umap
-
 from boltz_data_pipeline.filter.static.filter import StaticFilter
 from boltz_data_pipeline.filter.static.ligand import ExcludedLigands
 from boltz_data_pipeline.filter.static.polymer import (
-    ClashingChainsFilter, 
-    ConsecutiveCA, 
-    MinimumLengthFilter, 
-    UnknownFilter
+    ClashingChainsFilter,
+    ConsecutiveCA,
+    MinimumLengthFilter,
+    UnknownFilter,
 )
 from boltz_data_pipeline.types import ChainInfo, Record, Target
+from p_tqdm import p_umap
+from redis import Redis
+from tqdm import tqdm
 from utils.mmcif_utils import parse_mmcif
-
 
 """
 run:

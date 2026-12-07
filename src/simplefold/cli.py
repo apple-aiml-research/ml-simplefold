@@ -5,8 +5,10 @@
 
 import sys
 from pathlib import Path
+
 sys.path.append(str(Path(__file__).resolve().parent))
 import argparse
+
 from simplefold import __version__
 from simplefold.inference import predict_structures_from_fastas
 
@@ -35,5 +37,5 @@ def main():
     )
     args = parser.parse_args()
 
-    print(f"Running protein folding with SimpleFold ...")
+    print("Running protein folding with SimpleFold ...")
     predict_structures_from_fastas(args)

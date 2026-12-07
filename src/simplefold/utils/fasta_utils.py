@@ -6,16 +6,15 @@
 # Started from https://github.com/jwohlwend/boltz, 
 # licensed under MIT License, Copyright (c) 2024 Jeremy Wohlwend, Gabriele Corso, Saro Passaro. 
 
-import click
-import pickle
 import json
+import pickle
 import urllib.request
-from pathlib import Path
-from tqdm import tqdm
 from dataclasses import asdict
+from pathlib import Path
 
+import click
 from boltz_data_pipeline.types import Manifest, Record
-
+from tqdm import tqdm
 
 CCD_URL = "https://huggingface.co/boltz-community/boltz-1/resolve/main/ccd.pkl"
 MODEL_URL = (
@@ -24,13 +23,11 @@ MODEL_URL = (
 
 
 from collections.abc import Mapping
-from pathlib import Path
 
 from Bio import SeqIO
-from rdkit.Chem.rdchem import Mol
-
 from boltz_data_pipeline.parse.yaml import parse_boltz_schema
 from boltz_data_pipeline.types import Target
+from rdkit.Chem.rdchem import Mol
 
 
 def parse_fasta(path: Path, ccd: Mapping[str, Mol]) -> Target:  # noqa: C901

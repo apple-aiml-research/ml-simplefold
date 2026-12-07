@@ -3,10 +3,9 @@
 # Copyright (c) 2025 Apple Inc. Licensed under MIT License.
 #
 
-import mlx.nn as nn
 import mlx.core as mx
-
-from model.mlx.layers import modulate, SwiGLUFeedForward
+import mlx.nn as nn
+from model.mlx.layers import SwiGLUFeedForward, modulate
 
 
 class DiTBlock(nn.Module):

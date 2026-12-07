@@ -3,15 +3,15 @@
 # Copyright (c) 2025 Apple Inc. Licensed under MIT License.
 #
 
-import json
 import argparse
 import concurrent.futures
+import json
 import subprocess
 from pathlib import Path
-from tqdm import tqdm
+
 import numpy as np
 import pandas as pd
-
+from tqdm import tqdm
 
 # to download the docker image, refer to: 
 # https://git.scicore.unibas.ch/schwede/openstructure#docker
