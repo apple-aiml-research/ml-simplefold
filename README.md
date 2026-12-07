@@ -1,6 +1,8 @@
 
 <h1 align="center"><strong>SimpleFold: Folding Proteins is Simpler than You Think</strong></h1>
 
+> [!NOTE]
+> This branch holds SimpleFold. SimpleFold2, our latest model, is on the [`main`](https://github.com/apple-aiml-research/ml-simplefold) branch.
 
 <div align="center">
 
@@ -26,7 +28,7 @@ We introduce SimpleFold, the first flow-matching based protein folding model tha
 
 To install `simplefold` package from github repository, run
 ```
-git clone https://github.com/apple/ml-simplefold.git
+git clone -b simplefold1 https://github.com/apple-aiml-research/ml-simplefold.git
 cd ml-simplefold
 conda create -n simplefold python=3.10
 conda activate simplefold
