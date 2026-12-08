@@ -1,0 +1,17 @@
+{
+  "model_name": "SimpleFold2-850M",
+  "step": 100000,
+  "ema_decay": 0.999,
+  "num_tensors": 411,
+  "num_elements": 856432523,
+  "dtypes": [
+    "torch.float32"
+  ],
+  "simplefold2_version": "0.1.0",
+  "files": {
+    "model.safetensors": {
+      "bytes": 3425776572,
+      "sha256": "f2703874b1a21b8ead589621e7fa75b76564e8a426a6c9bf96331dec43711642"
+    }
+  }
+}

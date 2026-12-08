@@ -1,0 +1,11 @@
+{
+  "queries": {
+    "cdk2_smiles_ligand": {
+      "chains": [
+        {"molecule_type": "protein", "chain_ids": "A", "sequence": "MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPNIVKLLDVIHTENKLYLVFEFLHQDLKKFMDASALTGIPLPLIKSYLFQLLQGLAFCHSHRVLHRDLKPQNLLINTEGAIKLADFGLARAFGVPVRTYTHEVVTLWYRAPEILLGCKYYSTAVDIWSLGCIFAEMVTRRALFPGDSEIDQLFRIFRTLGTPDEVVWPGVTSMPDYKPSFPKWARQDFSKVVPPLDEDGRSLLSQMLHYDPNKRISAKAALAHPFFQDVTKPVPHLRL"},
+        {"molecule_type": "ligand", "chain_ids": "L", "description": "(S)-1-[4-(trifluoromethyl)phenyl]ethanol",
+         "smiles": "C[C@H](O)c1ccc(cc1)C(F)(F)F"}
+      ]
+    }
+  }
+}

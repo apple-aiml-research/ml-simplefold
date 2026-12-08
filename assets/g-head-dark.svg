@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="186" viewBox="0 0 880 186" role="img" aria-label="head"><style>text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}</style>
+<svg x="0" y="7" width="25.2" height="31" viewBox="0 0 125.7188 154.375">
+<defs>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 0.113281 37 L 125.3125 37 L 125.3125 153.753906 L 0.113281 153.753906 Z M 0.113281 37 "/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip-0)">
+<path fill-rule="nonzero" fill="#f0f6fc" fill-opacity="1" d="M 93.128906 37.148438 C 80.46875 36.210938 69.730469 44.214844 63.738281 44.214844 C 57.65625 44.214844 48.285156 37.351562 38.347656 37.539062 C 25.300781 37.726562 13.277344 45.132812 6.546875 56.8125 C -7.007812 80.339844 3.085938 115.195312 16.285156 134.289062 C 22.742188 143.613281 30.445312 154.125 40.5625 153.742188 C 50.300781 153.363281 53.980469 147.445312 65.753906 147.445312 C 77.515625 147.445312 80.835938 153.742188 91.128906 153.558594 C 101.609375 153.363281 108.253906 144.03125 114.664062 134.652344 C 122.078125 123.824219 125.128906 113.34375 125.3125 112.789062 C 125.082031 112.703125 104.882812 104.953125 104.679688 81.683594 C 104.496094 62.222656 120.5625 52.875 121.289062 52.425781 C 112.171875 38.996094 98.085938 37.515625 93.128906 37.148438 "/>
+</g>
+<path fill-rule="nonzero" fill="#f0f6fc" fill-opacity="1" d="M 85.316406 24.546875 C 90.691406 18.050781 94.3125 9 93.3125 0 C 85.574219 0.308594 76.21875 5.152344 70.667969 11.648438 C 65.695312 17.398438 61.335938 26.613281 62.519531 35.429688 C 71.140625 36.09375 79.945312 31.046875 85.316406 24.546875 "/>
+</svg>
+<text x="33" y="35" font-size="36" font-weight="700" fill="#f0f6fc" letter-spacing="-0.54">SimpleFold2</text>
+<text x="0" y="70.5" font-size="18.5" fill="#d1d7e0">Efficient Biomolecular Co-folding with Transformers</text>
+<circle cx="12.0" cy="104" r="12" fill="#262c36"/><text x="12.0" y="107.4" font-size="9.5" font-weight="600" fill="#9198a1" text-anchor="middle" letter-spacing="0.2">YW</text>
+<text x="32.0" y="109.3" font-size="15" fill="#f0f6fc">Yuyang Wang*</text>
+<circle cx="165.0" cy="104" r="12" fill="#262c36"/><text x="165.0" y="107.4" font-size="9.5" font-weight="600" fill="#9198a1" text-anchor="middle" letter-spacing="0.2">RD</text>
+<text x="185.0" y="109.3" font-size="15" fill="#f0f6fc">Rohit Dilip*</text>
+<circle cx="298.2" cy="104" r="12" fill="#262c36"/><text x="298.2" y="107.4" font-size="9.5" font-weight="600" fill="#9198a1" text-anchor="middle" letter-spacing="0.2">JS</text>
+<text x="318.2" y="109.3" font-size="15" fill="#f0f6fc">Joshua M. Susskind</text>
+<circle cx="479.9" cy="104" r="12" fill="#262c36"/><text x="479.9" y="107.4" font-size="9.5" font-weight="600" fill="#9198a1" text-anchor="middle" letter-spacing="0.2">MB</text>
+<text x="499.9" y="109.3" font-size="15" fill="#f0f6fc">Miguel Ángel Bautista</text>
+<text x="0" y="176.7" font-size="10.5" font-weight="600" fill="#9198a1" letter-spacing="0.63">CORRESPONDENCE</text>
+<circle cx="160.0" cy="173" r="10" fill="#262c36"/><text x="160.0" y="176.1" font-size="8.5" font-weight="600" fill="#9198a1" text-anchor="middle" letter-spacing="0.2">YW</text>
+<text x="177.0" y="177.7" font-size="13.5" fill="#d1d7e0">yuyangw@apple.com</text>
+<circle cx="349.6" cy="173" r="10" fill="#262c36"/><text x="349.6" y="176.1" font-size="8.5" font-weight="600" fill="#9198a1" text-anchor="middle" letter-spacing="0.2">MB</text>
+<text x="366.6" y="177.7" font-size="13.5" fill="#d1d7e0">mbautistamartin@apple.com</text>
+<text x="0" y="148.7" font-size="10.5" font-weight="600" fill="#9198a1" letter-spacing="0.63">* JOINT FIRST AUTHORS</text>
+</svg>

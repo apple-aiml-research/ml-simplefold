@@ -1,58 +1,63 @@
 [build-system]
-requires = ["setuptools", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "simplefold"
-version = "0.1.0"
-description = "Folding proteins with SimpleFold."
+name = "simplefold2"
+dynamic = ["version"]
+description = "SimpleFold2: structure prediction for proteins, nucleic acids and ligands"
 readme = "README.md"
-requires-python = ">=3.10"
-license = { file = "LICENSE" }
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Yuyang Wang", email = "yuyangw@apple.com" },
     { name = "Miguel Angel Bautista Martin", email = "mbautistamartin@apple.com" }
 ]
+# pandas, pyarrow, networkx, transformers and tokenizers are not imported by simplefold2; they
+# are dependencies of atomworks, biotite, esm and E1, pinned to the tested versions.
 dependencies = [
-    "lightning==2.5.2",
-    "biopython==1.85",
-    "hydra-colorlog==1.2.0",
-    "mediapy==1.0.2",
-    "ipykernel==6.22.0",
-    "ipyvtklink==0.2.3",
-    "gemmi==0.7.3",
-    "biotite==1.2.0",
-    "rdkit==2025.3.5",
-    "gemmi==0.7.3",
-    "p-tqdm==1.4.2",
-    "einops==0.8.1",
-    "mashumaro==3.16",
-    "ihm==2.7",
-    "modelcif==1.4",
-    "dm-tree==0.1.9",
-    "click==8.2.1",
-    "timm==1.0.19",
-    "py3Dmol==2.5.2",
-    "scikit-learn==1.7.1",
-    "pandas==2.3.1",
-    "seaborn==0.13.2",
+    "torch==2.8.*",
+    "numpy==2.4.2",
+    "scipy==1.17.0",
+    "einops==0.8.2",
+    "atomworks==1.0.3",
+    "python-dotenv",  # imported by atomworks 1.0.3 without being declared
+    "biotite==1.6.0",
+    "rdkit==2025.3.6",
+    "pandas==2.3.3",
+    "pyarrow==17.0.0",
+    "networkx==3.6.1",
+    "esm==3.2.3",
+    "E1 @ git+https://github.com/Profluent-AI/E1@219c7c7a3a803b8552ae6a44ce6dd24f133fefbd",
+    "transformers==4.48.1",  # esm 3.2.3 needs < 4.48.2
+    "tokenizers==0.21.4",
+    "kernels==0.12.1",
+    "safetensors",
+    "huggingface_hub",
+    "pyyaml",
+    "tqdm",
+    "requests",
 ]
 
+[project.optional-dependencies]
+# Optional attention kernel for ESMC-6B. flash-attn compiles against the installed torch: install it
+# with `pip install flash-attn==2.8.3 --no-build-isolation`, or from a prebuilt wheel.
+flash = ["flash-attn==2.8.3"]
+# MLX backend for Apple silicon (`simplefold2 predict --backend mlx`).
+mlx = ["mlx==0.32.4; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
 [project.urls]
-Homepage = "https://github.com/apple/ml-simplefold"
+Homepage = "https://github.com/apple-aiml-research/ml-simplefold"
 
-# Optional: create a CLI command `simplefold` that calls simplefold/cli.py:main()
 [project.scripts]
-simplefold = "simplefold.cli:main"
+simplefold2 = "simplefold2.cli:main"
 
-# Tell hatchling where your packages live when using src layout:
-[tool.hatch.build.targets.wheel]
-packages = ["src/simplefold"]
+[tool.setuptools.dynamic]
+version = { attr = "simplefold2.__version__" }
 
-# Tell setuptools to include YAML files from configs
 [tool.setuptools.packages.find]
-where = ["src"]
-include = ["simplefold*"]
+include = ["simplefold2*"]
 
 [tool.setuptools.package-data]
-"simplefold.configs" = ["**/*.yaml"]
+simplefold2 = ["configs/*.yaml", "model/metadata/*.json"]

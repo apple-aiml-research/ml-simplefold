@@ -1,0 +1,30 @@
+{
+  "model_name": "SimpleFold2-Confidence",
+  "step": 210000,
+  "trunk_weights": "live",
+  "head_step": 5000,
+  "num_tensors": 775,
+  "num_elements": 3513008458,
+  "dtypes": [
+    "torch.float32"
+  ],
+  "simplefold2_version": "0.1.0",
+  "files": {
+    "confidence.safetensors": {
+      "bytes": 872004324,
+      "sha256": "1f1d2511d96d3294755f788ca2d754f42e38e2e61795ce1a5c457a58099d3c47"
+    },
+    "model-00001-of-00003.safetensors": {
+      "bytes": 4957528632,
+      "sha256": "e957ca8e0140a1a9083d200ac94e68ff50634dfcd91d4cb9e8a53e9bf5a40830"
+    },
+    "model-00002-of-00003.safetensors": {
+      "bytes": 4996229912,
+      "sha256": "38d8f97cc80107ebf8c800884288b71772db13dcc7390938323ebe4ac6f4d43b"
+    },
+    "model-00003-of-00003.safetensors": {
+      "bytes": 3226356252,
+      "sha256": "96e6430e1b37d6604b12c0e60e7b20d55c450bf84fb3a5f7d2844628e0263e07"
+    }
+  }
+}

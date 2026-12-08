@@ -1,0 +1,25 @@
+{
+  "model_name": "SimpleFold2-3B",
+  "step": 210000,
+  "ema_decay": 0.999,
+  "num_tensors": 591,
+  "num_elements": 3295011795,
+  "dtypes": [
+    "torch.float32"
+  ],
+  "simplefold2_version": "0.1.0",
+  "files": {
+    "model-00001-of-00003.safetensors": {
+      "bytes": 4957528632,
+      "sha256": "6f1b9b03dac9b1cf7c3e257da77fd875fd3cbc1e82a08f7453a7422513c0af79"
+    },
+    "model-00002-of-00003.safetensors": {
+      "bytes": 4996229912,
+      "sha256": "3a7a75d5449266a2a7d390a4a5d3c7cd4f2216c498b60ab4104a40c3b4ae8c56"
+    },
+    "model-00003-of-00003.safetensors": {
+      "bytes": 3226356252,
+      "sha256": "8281e39c811984f86abb0320771dd051e43ad08785151f1d79eb7ac05f345142"
+    }
+  }
+}

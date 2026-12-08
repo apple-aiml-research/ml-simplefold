@@ -1,0 +1,14 @@
+{
+  "queries": {
+    "d13_fv_lysozyme": {
+      "chains": [
+        {"molecule_type": "protein", "chain_ids": "L", "description": "D1.3 light chain variable domain",
+         "sequence": "DIVLTQSPASLSASVGETVTITCRASGNIHNYLAWYQQKQGKSPQLLVYYTTTLADGVPSRFSGSGSGTQYSLKINSLQPEDFGSYYCQHFWSTPRTFGGGTKLEIK"},
+        {"molecule_type": "protein", "chain_ids": "H", "description": "D1.3 heavy chain variable domain",
+         "sequence": "QVQLQESGPGLVAPSQSLSITCTVSGFSLTGYGVNWVRQPPGKGLEWLGMIWGDGNTDYNSALKSRLSISKDNSKSQVFLKMNSLHTDDTARYYCARERDYRLDYWGQGTTLTVSS"},
+        {"molecule_type": "protein", "chain_ids": "C", "description": "hen egg-white lysozyme",
+         "sequence": "KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL"}
+      ]
+    }
+  }
+}

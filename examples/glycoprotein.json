@@ -1,0 +1,15 @@
+{
+  "queries": {
+    "cd2_glycan": {
+      "chains": [
+        {"molecule_type": "protein", "chain_ids": "A", "description": "human CD2 adhesion domain",
+         "sequence": "KEITNALETWGALGQDINLDIPSFQMSDDIDDIKWEKTSDKKKIAQFRKEKETFKEKDTYKLFKNGTLKIKHLKTDDQDIYKVSIYDTKGKNVLEKIFDLKIQER"},
+        {"molecule_type": "ligand", "chain_ids": "G", "ccd_codes": ["NAG", "NAG"]}
+      ],
+      "bonded_atom_pairs": [
+        [["A", 65, "ND2"], ["G", 1, "C1"]],
+        [["G", 1, "O4"], ["G", 2, "C1"]]
+      ]
+    }
+  }
+}

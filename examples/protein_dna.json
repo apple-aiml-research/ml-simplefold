@@ -1,0 +1,12 @@
+{
+  "queries": {
+    "lambda_repressor_operator": {
+      "chains": [
+        {"molecule_type": "protein", "chain_ids": ["A", "B"],
+         "sequence": "STKKKPLTQEQLEDARRLKAIYEKKKNELGLSQESVADKMGMGQSGVGALFNGINALNAYNAALLAKILKVSVEEFSPSIAREIYEMYEAVS"},
+        {"molecule_type": "dna", "chain_ids": "C", "sequence": "AATACCACTGGCGGTGATAT"},
+        {"molecule_type": "dna", "chain_ids": "D", "sequence": "TATATCACCGCCAGTGGTAT"}
+      ]
+    }
+  }
+}
