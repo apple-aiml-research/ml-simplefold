@@ -2,7 +2,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/g-head-dark.svg"><img src="assets/g-head-light.svg" width="880" alt="SimpleFold2: Efficient Biomolecular Co-folding with Transformers. By Yuyang Wang*, Rohit Dilip*, Joshua M. Susskind and Miguel Ángel Bautista. Correspondence: Yuyang Wang (yuyangw@apple.com) and Miguel Ángel Bautista (mbautistamartin@apple.com). *Joint first authors."></picture>
 </p>
 
-[![arXiv](https://img.shields.io/badge/arXiv-2612.08478-b31b1b.svg)](https://arxiv.org/abs/2612.08478) ![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-coming%20soon-FFD21E.svg) [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![PyTorch](https://img.shields.io/badge/PyTorch-2.8-EE4C2C.svg)](#gpu-with-pytorch) [![MLX](https://img.shields.io/badge/MLX-0.32-black.svg)](#apple-silicon-with-mlx)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.08478-b31b1b.svg)](https://arxiv.org/abs/2612.08478) [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-SimpleFold2--3B-FFD21E.svg)](https://huggingface.co/apple/simplefold2_3b) [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![PyTorch](https://img.shields.io/badge/PyTorch-2.8-EE4C2C.svg)](#gpu-with-pytorch) [![MLX](https://img.shields.io/badge/MLX-0.32-black.svg)](#apple-silicon-with-mlx)
 
 ---
 
@@ -56,14 +56,14 @@ That is SimpleFold2-3B with its default settings (fp32, 200 sampling steps) on 3
 
 | Model | `--model` | Parameters | Training data |
 |---|---|---|---|
-| SimpleFold2-3B | `simplefold2_3b` | 3.3B | PDB + OpenFold3 monomer distillation |
-| SimpleFold2-3B-PDB-only | `simplefold2_3b_pdbonly` | 3.3B | PDB |
-| SimpleFold2-850M | `simplefold2_850m` | 856M | as 3B |
-| SimpleFold2-410M | `simplefold2_410m` | 411M | as 3B |
-| SimpleFold2-155M | `simplefold2_155m` | 155M | as 3B |
-| SimpleFold2-Confidence | `simplefold2_confidence` (for `--confidence-model`) | 3.5B | trunk of 3B + head trained on its predictions |
+| [SimpleFold2-3B](https://huggingface.co/apple/simplefold2_3b) | `simplefold2_3b` | 3.3B | PDB + OpenFold3 monomer distillation |
+| [SimpleFold2-3B-PDB-only](https://huggingface.co/apple/simplefold2_3b_pdbonly) | `simplefold2_3b_pdbonly` | 3.3B | PDB |
+| [SimpleFold2-850M](https://huggingface.co/apple/simplefold2_850m) | `simplefold2_850m` | 856M | as 3B |
+| [SimpleFold2-410M](https://huggingface.co/apple/simplefold2_410m) | `simplefold2_410m` | 411M | as 3B |
+| [SimpleFold2-155M](https://huggingface.co/apple/simplefold2_155m) | `simplefold2_155m` | 155M | as 3B |
+| [SimpleFold2-Confidence](https://huggingface.co/apple/simplefold2_confidence) | `simplefold2_confidence` (for `--confidence-model`) | 3.5B | trunk of 3B + head trained on its predictions |
 
-A released model is downloaded on first use into `~/.cache/simplefold2/<name>` (or `$SIMPLEFOLD2_CACHE`).
+A released model is downloaded on first use into `~/.cache/simplefold2/<name>` (or `$SIMPLEFOLD2_CACHE`). The same weights are on Hugging Face (linked in the table); to download them from there, give the repo id instead, e.g. `--model apple/simplefold2_3b` or `--confidence-model apple/simplefold2_confidence`.
 
 ## Inference
 
@@ -77,7 +77,7 @@ simplefold2 predict \
     --msa-mode auto
 ```
 - `--input`: a query `.json`, a FASTA file, or a directory of them.
-- `--model`: a released model, e.g. `simplefold2_3b`, or a model directory (see [Model card](#model-card)).
+- `--model`: a released model, e.g. `simplefold2_3b`, its Hugging Face repo, e.g. `apple/simplefold2_3b`, or a model directory (see [Model card](#model-card)).
 - `--out`: the output directory.
 - `--num-samples`: structures per query, with seeds 42, 43, ... (default 5); `--seeds 1,2,3` gives the seeds instead.
 - `--msa-mode`: `auto`, `provided`, `single` or `server` (see [Getting MSAs](#getting-msas)).
